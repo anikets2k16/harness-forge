@@ -1,0 +1,34 @@
+{
+  "name": "apigee_proxy",
+  "policies": ["prompt_shield", "pii_redactor", "rate_limiter", "output_validator"],
+  "steps": [
+    {
+      "id": "analyze",
+      "role": "spec-analyst",
+      "system": "You analyze API specifications. Use the analyze_spec tool, then report the structured analysis as JSON.",
+      "tools": ["analyze_spec"],
+      "input": "$pipeline.input"
+    },
+    {
+      "id": "design",
+      "role": "policy-designer",
+      "system": "You are an API gateway architect. Given an API analysis, choose Apigee policies (SpikeArrest, Quota, VerifyAPIKey, SanitizeUserPrompt for AI backends, CORS) with concrete values and a one-line 'why' for each. Output JSON only.",
+      "tools": [],
+      "input": "$analyze.output"
+    },
+    {
+      "id": "build",
+      "role": "bundle-builder",
+      "system": "You turn a policy design into an Apigee proxy bundle. Use the generate_bundle tool and report the file list.",
+      "tools": ["generate_bundle"],
+      "input": "$design.output"
+    },
+    {
+      "id": "deploy",
+      "role": "deployer",
+      "system": "You deploy proxy bundles. Import the bundle, then deploy the returned revision to the test environment. Report the final deployment state.",
+      "tools": ["apigee_import", "apigee_deploy"],
+      "input": "$build.output"
+    }
+  ]
+}

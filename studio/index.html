@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HarnessForge — Deterministic LLM Harness Engineering</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+<div class="aurora"></div>
+
+<header class="landing-nav">
+  <div class="logo">Harness<span class="spark">Forge</span> ⚡</div>
+  <nav>
+    <a href="#why">Why</a>
+    <a href="#how">How it works</a>
+    <a href="#apigee">Apigee example</a>
+    <a href="#learn">Learn</a>
+    <a class="btn btn-primary" href="studio.html" style="padding:9px 20px;font-size:13.5px;">Open Studio →</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">LOCAL-FIRST · DETERMINISTIC · PRODUCTION-READY</div>
+  <h1>Build <span class="gradient-text">agentic AI</span> you can actually trust.</h1>
+  <p class="sub">
+    HarnessForge is a learn-by-building LLM harness: drag agents onto a canvas,
+    watch the exact code they compile to, and run pipelines that produce the
+    <em>same result every single time</em>. Ships with a real-world mission —
+    agents that design and deploy Apigee API proxies with Model Armor guardrails.
+  </p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="studio.html">Launch the Studio</a>
+    <a class="btn btn-ghost" href="#learn">Start the learning path</a>
+  </div>
+  <div class="type-line" id="typeline"></div>
+</section>
+
+<section class="band" id="why">
+  <h2 class="reveal">Prompting is 10% of the job.<br><span class="gradient-text">The harness is the other 90%.</span></h2>
+  <p class="band-sub reveal">
+    A model only emits text. Everything that makes it useful and safe — tools, guardrails,
+    tracing, replay, deployment — lives in the harness around it. That's what you build here.
+  </p>
+  <div class="cards">
+    <div class="card reveal"><div class="icon">🎯</div><h3>Deterministic by design</h3>
+      <p>A content-addressed <code>ReplayCache</code> makes every pipeline a pure function.
+      Two runs, one <code>sha256</code> digest — proven by the test suite, not promised by a README.</p></div>
+    <div class="card reveal"><div class="icon">🛡️</div><h3>Built-in AI gateway</h3>
+      <p>Every request passes a policy chain: <code>PromptShield</code> (injection defense),
+      <code>PIIRedactor</code>, <code>RateLimiter</code>, <code>OutputValidator</code> —
+      a local, readable analog of Google Cloud Model Armor.</p></div>
+    <div class="card reveal"><div class="icon">🧩</div><h3>Drag-and-drop ⇄ code</h3>
+      <p>The Studio canvas and the pipeline JSON are two views of one artifact.
+      Move a node, watch the JSON and Python update live. No magic, no drift.</p></div>
+    <div class="card reveal"><div class="icon">📡</div><h3>Observability native</h3>
+      <p>Every decision becomes a trace event, shaped for GCP Cloud Logging.
+      Dashboards and alerts come from the same stream you debug with locally.</p></div>
+    <div class="card reveal"><div class="icon">🔌</div><h3>Provider-swappable</h3>
+      <p>Develop free and offline on the deterministic <code>MockProvider</code>;
+      flip one env var to run real Claude with record-and-replay caching.</p></div>
+    <div class="card reveal"><div class="icon">🚀</div><h3>Production path included</h3>
+      <p>Zero-dependency local server → Dockerfile → Cloud Run via Cloud Build,
+      with real Apigee + Model Armor swap-in guides in the docs.</p></div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <h2 class="reveal">One loop to understand</h2>
+  <p class="band-sub reveal">This is the entire architecture. Each box is one small Python file you can read in minutes.</p>
+  <div class="flow-diagram reveal">
+    <div class="flow-node"><b>input</b><span>spec / prompt</span></div>
+    <div class="flow-arrow">➜</div>
+    <div class="flow-node"><b>policies.py</b><span>gateway: shield · redact · limit</span></div>
+    <div class="flow-arrow">➜</div>
+    <div class="flow-node"><b>engine.py</b><span>the agent loop</span></div>
+    <div class="flow-arrow">⇄</div>
+    <div class="flow-node"><b>tools.py</b><span>model proposes, harness disposes</span></div>
+    <div class="flow-arrow">➜</div>
+    <div class="flow-node"><b>trace.py</b><span>every event → digest + GCP logs</span></div>
+  </div>
+</section>
+
+<section class="band" id="apigee">
+  <h2 class="reveal">The mission: <span class="gradient-text">agents that ship API proxies</span></h2>
+  <p class="band-sub reveal">
+    Four agents collaborate to take a plain API spec and turn it into a deployed
+    Apigee proxy — complete with SpikeArrest, Quota, VerifyAPIKey and Model Armor
+    prompt-sanitization policies — against a local mock of the Apigee management API.
+  </p>
+  <div class="steps-list">
+    <div class="step-row reveal"><div><h4>Spec Analyst</h4>
+      <p>Reads your API spec (JSON or plain English) with the <code>analyze_spec</code> tool:
+      endpoints, auth style, and whether the backend is an LLM.</p></div></div>
+    <div class="step-row reveal"><div><h4>Policy Designer</h4>
+      <p>Pure judgment, no tools: picks gateway policies with concrete values and a
+      one-line <em>why</em> for each — including <code>SanitizeUserPrompt</code> (Model Armor)
+      when the target is an AI backend.</p></div></div>
+    <div class="step-row reveal"><div><h4>Bundle Builder</h4>
+      <p>Calls <code>generate_bundle</code>: deterministic code renders real Apigee proxy XML.
+      Models decide; code renders. That split is the lesson.</p></div></div>
+    <div class="step-row reveal"><div><h4>Deployer</h4>
+      <p>Imports the bundle and deploys revision 1 to <code>test</code> via the mock management
+      API — the exact endpoints of real Apigee, zero blast radius.</p></div></div>
+  </div>
+</section>
+
+<section class="band" id="learn">
+  <h2 class="reveal">A learning path, not just a repo</h2>
+  <p class="band-sub reveal">Eight documents take you from "what even is a harness?" (written for
+  non-coders) to deploying on Cloud Run with Cloud Monitoring dashboards.</p>
+  <div class="cards">
+    <div class="card reveal"><h3>00 · Start Here</h3><p>The whole system explained with zero code — for teammates, managers, and future you.</p></div>
+    <div class="card reveal"><h3>01–03 · Foundations</h3><p>Harness engineering, determinism, and the agent/tool/policy triad — each mapped to the file that implements it.</p></div>
+    <div class="card reveal"><h3>04–05 · The Apigee mission</h3><p>API proxies, gateway policies, and how Model Armor fits — mock first, real GCP second.</p></div>
+    <div class="card reveal"><h3>06–07 · Production</h3><p>Cloud Logging, log-based metrics, dashboards, alerts, Docker, Cloud Run, and the mock→real swap checklist.</p></div>
+  </div>
+  <div style="margin-top:44px" class="reveal">
+    <a class="btn btn-primary" href="studio.html">Open the Studio and run your first pipeline →</a>
+  </div>
+</section>
+
+<footer class="landing-footer">
+  <div>HarnessForge — built as a hands-on course in harness engineering.</div>
+  <div>Python stdlib only · MIT-spirited · docs in <code style="font-family:var(--mono)">/docs</code></div>
+</footer>
+
+<script>
+/* ---------- particle network (plain canvas, ~40 lines) ---------- */
+const cv = document.getElementById("particles"), cx = cv.getContext("2d");
+let W, H, pts = [];
+function resize() {
+  W = cv.width = innerWidth; H = cv.height = innerHeight;
+  const n = Math.min(90, Math.floor(W * H / 22000));
+  pts = Array.from({length: n}, () => ({
+    x: Math.random() * W, y: Math.random() * H,
+    vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+  }));
+}
+addEventListener("resize", resize); resize();
+(function tick() {
+  cx.clearRect(0, 0, W, H);
+  for (const p of pts) {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0 || p.x > W) p.vx *= -1;
+    if (p.y < 0 || p.y > H) p.vy *= -1;
+  }
+  for (let i = 0; i < pts.length; i++) {
+    for (let j = i + 1; j < pts.length; j++) {
+      const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 130) {
+        cx.strokeStyle = `rgba(90,140,255,${0.14 * (1 - d / 130)})`;
+        cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke();
+      }
+    }
+    cx.fillStyle = "rgba(55,230,255,0.5)";
+    cx.fillRect(pts[i].x - 1, pts[i].y - 1, 2, 2);
+  }
+  requestAnimationFrame(tick);
+})();
+
+/* ---------- typewriter ---------- */
+const lines = [
+  "$ python3 server.py                      # zero deps, zero keys",
+  "run digest: 6c1f9a…  ==  6c1f9a…         # deterministic ✓",
+  "policy prompt_shield: blocked injection  # gateway working ✓",
+  "apigee: weather-api rev-1 → DEPLOYED     # agents shipped it ✓",
+];
+const tl = document.getElementById("typeline");
+let li = 0, ci = 0;
+(function type() {
+  if (ci <= lines[li].length) {
+    tl.textContent = lines[li].slice(0, ci++);
+    setTimeout(type, 34);
+  } else {
+    setTimeout(() => { ci = 0; li = (li + 1) % lines.length; type(); }, 2200);
+  }
+})();
+
+/* ---------- scroll reveal ---------- */
+const io = new IntersectionObserver(
+  entries => entries.forEach(e => e.isIntersecting && e.target.classList.add("visible")),
+  { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* ---------- card glow follows cursor ---------- */
+document.querySelectorAll(".card").forEach(card => {
+  card.addEventListener("pointermove", e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    card.style.setProperty("--my", (e.clientY - r.top) + "px");
+  });
+});
+</script>
+</body>
+</html>

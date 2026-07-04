@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# run artifacts (regenerate on every run)
+runs/
+.apigee_local/
+
+# NOTE: .forge_cache/ is intentionally NOT ignored by default —
+# committing reviewed replay caches is how CI reproduces your exact runs.
+# Ignore it locally if you prefer:  echo ".forge_cache/" >> .git/info/exclude

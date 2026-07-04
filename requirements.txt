@@ -1,0 +1,9 @@
+# The core harness has ZERO dependencies — Python 3.9+ stdlib only.
+# Optional extras, install only when you need them:
+
+# real Claude provider (FORGE_PROVIDER=anthropic)
+# anthropic
+
+# real GCP integrations (docs/04, docs/05)
+# google-auth
+# requests

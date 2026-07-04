@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HarnessForge Studio</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="studio-body">
+
+<header class="studio-top">
+  <a class="logo" href="index.html" style="font-size:16px;">Harness<span class="spark">Forge</span></a>
+  <input type="text" id="pipeline-name" value="apigee_proxy" title="Pipeline name">
+  <div class="spacer"></div>
+  <label style="font-family:var(--mono);font-size:12px;color:var(--text-2);">provider</label>
+  <select id="provider">
+    <option value="mock" selected>mock (deterministic, free)</option>
+    <option value="anthropic">anthropic (claude-opus-4-8 + replay cache)</option>
+  </select>
+  <button class="btn-run" id="btn-run">▶ Run</button>
+</header>
+
+<div class="studio-main">
+
+  <!-- palette: drag these onto the canvas -->
+  <aside class="palette">
+    <h5>Agents</h5>
+    <div id="palette-agents"></div>
+    <p class="pal-hint">Drag onto the canvas. Left-to-right position = execution order.</p>
+
+    <h5>Gateway policies</h5>
+    <div class="policy-chips" id="policy-chips"></div>
+    <p class="pal-hint">Applied to every step, like Apigee flows: shield → redact → limit → validate.</p>
+
+    <h5>Presets</h5>
+    <div class="pal-item" id="load-apigee"><span class="dot" style="background:var(--amber)"></span>Load: Apigee mission</div>
+    <div class="pal-item" id="clear-canvas"><span class="dot" style="background:var(--rose)"></span>Clear canvas</div>
+  </aside>
+
+  <!-- canvas -->
+  <div class="canvas-wrap">
+    <div id="canvas">
+      <svg id="edges"></svg>
+      <div class="canvas-hint" id="canvas-hint">
+        Drag agents here to build a pipeline.<br>
+        <span style="font-size:12px;font-family:var(--mono)">order = left → right &nbsp;·&nbsp; click a node to edit it</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- inspector / code / trace -->
+  <aside class="side-panel">
+    <div class="tabs">
+      <button data-tab="inspect" class="active">NODE</button>
+      <button data-tab="json">JSON</button>
+      <button data-tab="python">PYTHON</button>
+      <button data-tab="trace">RUN</button>
+    </div>
+    <div class="tab-body" id="tab-inspect">
+      <div class="inspector" id="inspector">
+        <p style="color:var(--text-2);font-size:13px;line-height:1.7;">
+          Select a node to edit its role, instructions, and tools.<br><br>
+          Everything you change here rewrites the JSON and Python tabs instantly —
+          the canvas and the code are the same artifact.
+        </p>
+      </div>
+    </div>
+    <div class="tab-body" id="tab-json" hidden><pre id="json-out"></pre></div>
+    <div class="tab-body" id="tab-python" hidden><pre id="python-out"></pre></div>
+    <div class="tab-body" id="tab-trace" hidden><div id="trace-out">
+      <p style="color:var(--text-2);font-size:13px;">Press ▶ Run to execute this pipeline on the local engine.</p>
+    </div></div>
+    <div class="input-row">
+      <label>PIPELINE INPUT (the API spec)</label>
+      <textarea id="pipeline-input">{"name": "weather-api", "endpoints": ["/forecast", "/current"], "auth": "apikey", "ai_backend": true, "target_url": "https://weather.example.com"}</textarea>
+    </div>
+  </aside>
+
+</div>
+
+<script src="studio.js"></script>
+</body>
+</html>
